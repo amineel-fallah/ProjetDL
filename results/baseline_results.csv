@@ -1,0 +1,5 @@
+run_name,dataset,model,device,best_epoch,best_val_acc,evaluation_split_used,test_acc,inference_ms_per_image,checkpoint_size_mb,train_subset_fraction,total_train_time_sec,checkpoint_path,json_path
+cifar10_resnet18_20260511_182131,cifar10,resnet18,cpu,1,0.240625,test,0.253125,6.84702,42.7036,1.0,42.37,results\checkpoints\cifar10_resnet18_20260511_182131_best.pt,results\runs\cifar10_resnet18_20260511_182131.json
+cifar10_resnet18_20260511_183402,cifar10,resnet18,cuda,9,0.8214,test,0.8252,0.561816,42.7048,1.0,1151.001,results\checkpoints\cifar10_resnet18_20260511_183402_best.pt,results\runs\cifar10_resnet18_20260511_183402.json
+tiny_imagenet_resnet18_20260511_190606,tiny_imagenet,resnet18,cuda,6,0.1692,val,0.1692,0.281864,43.1067,0.2,374.55,results\checkpoints\tiny_imagenet_resnet18_20260511_190606_best.pt,results\runs\tiny_imagenet_resnet18_20260511_190606.json
+tiny_imagenet_resnet18_20260511_195445,tiny_imagenet,resnet18,cuda,12,0.2426,val,0.2426,0.216215,43.1067,0.3,897.7,results\checkpoints\tiny_imagenet_resnet18_20260511_195445_best.pt,results\runs\tiny_imagenet_resnet18_20260511_195445.json

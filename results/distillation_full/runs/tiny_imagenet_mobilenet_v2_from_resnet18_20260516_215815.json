@@ -1,0 +1,230 @@
+{
+  "run_name": "tiny_imagenet_mobilenet_v2_from_resnet18_20260516_215815",
+  "method": "distillation",
+  "dataset": "tiny_imagenet",
+  "student_model": "mobilenet_v2",
+  "teacher_model": "resnet18",
+  "teacher_run_name": "tiny_imagenet_resnet18_20260511_195445",
+  "device": "cuda",
+  "epochs_requested": 20,
+  "best_epoch": 20,
+  "best_val_acc": 0.315,
+  "evaluation_split_used": "val",
+  "test_loss": 3.01978623046875,
+  "test_acc": 0.315,
+  "temperature": 6.0,
+  "alpha": 0.3,
+  "scheduler": "onecycle",
+  "total_train_time_sec": 3763.982342000001,
+  "inference_ms_per_image": 0.5289903125003548,
+  "inference_ms_per_batch": 33.855380000022706,
+  "checkpoint_size_mb": 9.711626052856445,
+  "checkpoint_path": "results\\distillation_full\\checkpoints\\tiny_imagenet_mobilenet_v2_from_resnet18_20260516_215815_best.pt",
+  "history": [
+    {
+      "epoch": 1.0,
+      "train_loss": 2.954403191070557,
+      "train_acc": 0.02289,
+      "val_loss": 4.553076470947266,
+      "val_acc": 0.0582,
+      "train_time_sec": 166.62830730000132,
+      "val_time_sec": 29.599146999998993
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 2.1839206196975707,
+      "train_acc": 0.08175,
+      "val_loss": 3.9894646865844727,
+      "val_acc": 0.131,
+      "train_time_sec": 167.9772193000008,
+      "val_time_sec": 7.230273900000611
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 1.7744731227111816,
+      "train_acc": 0.13616,
+      "val_loss": 3.6802915325164793,
+      "val_acc": 0.1775,
+      "train_time_sec": 188.9756811999996,
+      "val_time_sec": 8.488990099998773
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 1.5792247678375244,
+      "train_acc": 0.1736,
+      "val_loss": 3.5163713539123536,
+      "val_acc": 0.208,
+      "train_time_sec": 173.71868229999927,
+      "val_time_sec": 9.516702100001567
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 1.4734704889678956,
+      "train_acc": 0.19728,
+      "val_loss": 3.400750722503662,
+      "val_acc": 0.2251,
+      "train_time_sec": 206.9653429000009,
+      "val_time_sec": 9.360946299999341
+    },
+    {
+      "epoch": 6.0,
+      "train_loss": 1.4070896686172485,
+      "train_acc": 0.21345,
+      "val_loss": 3.3547431549072266,
+      "val_acc": 0.2428,
+      "train_time_sec": 177.8708177999997,
+      "val_time_sec": 8.609800500000347
+    },
+    {
+      "epoch": 7.0,
+      "train_loss": 1.3611167402648925,
+      "train_acc": 0.228,
+      "val_loss": 3.3077849914550783,
+      "val_acc": 0.2492,
+      "train_time_sec": 168.89307019999978,
+      "val_time_sec": 6.975968099999591
+    },
+    {
+      "epoch": 8.0,
+      "train_loss": 1.329707572517395,
+      "train_acc": 0.23795,
+      "val_loss": 3.256693258666992,
+      "val_acc": 0.2636,
+      "train_time_sec": 195.5433548000001,
+      "val_time_sec": 10.357452399999602
+    },
+    {
+      "epoch": 9.0,
+      "train_loss": 1.3009885452270509,
+      "train_acc": 0.24549,
+      "val_loss": 3.212978687286377,
+      "val_acc": 0.2741,
+      "train_time_sec": 188.05509840000013,
+      "val_time_sec": 7.662092200000188
+    },
+    {
+      "epoch": 10.0,
+      "train_loss": 1.2783127684783935,
+      "train_acc": 0.25454,
+      "val_loss": 3.2122854118347166,
+      "val_acc": 0.2719,
+      "train_time_sec": 179.0405212000005,
+      "val_time_sec": 7.897764899998947
+    },
+    {
+      "epoch": 11.0,
+      "train_loss": 1.258997046661377,
+      "train_acc": 0.26163,
+      "val_loss": 3.1861268085479737,
+      "val_acc": 0.2764,
+      "train_time_sec": 164.2946391000005,
+      "val_time_sec": 7.106780500000241
+    },
+    {
+      "epoch": 12.0,
+      "train_loss": 1.2431519771575927,
+      "train_acc": 0.2673,
+      "val_loss": 3.1521269256591795,
+      "val_acc": 0.2851,
+      "train_time_sec": 157.26187989999926,
+      "val_time_sec": 7.982233599999745
+    },
+    {
+      "epoch": 13.0,
+      "train_loss": 1.2279309357452393,
+      "train_acc": 0.27304,
+      "val_loss": 3.120252391433716,
+      "val_acc": 0.2882,
+      "train_time_sec": 159.62840099999994,
+      "val_time_sec": 7.068853700000545
+    },
+    {
+      "epoch": 14.0,
+      "train_loss": 1.2109507430267334,
+      "train_acc": 0.27966,
+      "val_loss": 3.092245529937744,
+      "val_acc": 0.2935,
+      "train_time_sec": 193.08223890000045,
+      "val_time_sec": 7.731374199998754
+    },
+    {
+      "epoch": 15.0,
+      "train_loss": 1.1967523222732543,
+      "train_acc": 0.28481,
+      "val_loss": 3.0936992313385008,
+      "val_acc": 0.2978,
+      "train_time_sec": 175.0477447000012,
+      "val_time_sec": 9.611060400000497
+    },
+    {
+      "epoch": 16.0,
+      "train_loss": 1.1810647280883788,
+      "train_acc": 0.29316,
+      "val_loss": 3.0571811584472655,
+      "val_acc": 0.3066,
+      "train_time_sec": 181.21274480000102,
+      "val_time_sec": 9.120131000001493
+    },
+    {
+      "epoch": 17.0,
+      "train_loss": 1.1657708790206909,
+      "train_acc": 0.29769,
+      "val_loss": 3.0354533054351807,
+      "val_acc": 0.3092,
+      "train_time_sec": 176.5233771000003,
+      "val_time_sec": 8.525467900000876
+    },
+    {
+      "epoch": 18.0,
+      "train_loss": 1.1524157418441772,
+      "train_acc": 0.30303,
+      "val_loss": 3.0242879947662353,
+      "val_acc": 0.3128,
+      "train_time_sec": 178.11132200000065,
+      "val_time_sec": 9.385094200000822
+    },
+    {
+      "epoch": 19.0,
+      "train_loss": 1.1417607934951781,
+      "train_acc": 0.30868,
+      "val_loss": 3.020591058349609,
+      "val_acc": 0.3147,
+      "train_time_sec": 165.4783695999995,
+      "val_time_sec": 7.197493900001064
+    },
+    {
+      "epoch": 20.0,
+      "train_loss": 1.1364058686447143,
+      "train_acc": 0.31106,
+      "val_loss": 3.01978623046875,
+      "val_acc": 0.315,
+      "train_time_sec": 164.59818050000104,
+      "val_time_sec": 7.894369700001334
+    }
+  ],
+  "args": {
+    "dataset": "tiny_imagenet",
+    "reference_json": "results/baseline_reference.json",
+    "teacher_model": null,
+    "student_model": "mobilenet_v2",
+    "config": "configs/preprocessing.json",
+    "epochs": 20,
+    "lr": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "step_size": 5,
+    "gamma": 0.1,
+    "batch_size": null,
+    "image_size": null,
+    "num_workers": 4,
+    "seed": 42,
+    "temperature": 6.0,
+    "alpha": 0.3,
+    "scheduler": "onecycle",
+    "patience": 5,
+    "output_dir": "results/distillation_full",
+    "max_train_batches": null,
+    "max_val_batches": null,
+    "max_test_batches": null
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "run_name": "cifar10_resnet18_20260516_172322_ptq_static",
+  "method": "quantization",
+  "dataset": "cifar10",
+  "model": "resnet18",
+  "device": "cpu",
+  "baseline_run_name": "cifar10_resnet18_20260511_183402",
+  "baseline_checkpoint_path": "results\\checkpoints\\cifar10_resnet18_20260511_183402_best.pt",
+  "quantization_backend": "fbgemm",
+  "quantization_mode": "static",
+  "calibration_batches": 32,
+  "calibration_time_sec": 62.979580799999894,
+  "calibration_stats": {
+    "batches": 32.0,
+    "images": 4096.0
+  },
+  "evaluation_split_used": "test",
+  "eval_loss": 0.5177873377799987,
+  "eval_acc": 0.8236,
+  "inference_ms_per_image": 2.289187734372433,
+  "inference_ms_per_batch": 293.01602999967145,
+  "checkpoint_size_mb": 10.785737991333008,
+  "checkpoint_path": "results\\quantization\\checkpoints\\cifar10_resnet18_20260516_172322_ptq_static.pt",
+  "args": {
+    "dataset": "cifar10",
+    "reference_json": "results/baseline_reference.json",
+    "model": null,
+    "config": "configs/preprocessing.json",
+    "batch_size": null,
+    "image_size": null,
+    "num_workers": 2,
+    "seed": 42,
+    "backend": "auto",
+    "mode": "static",
+    "calibration_batches": 32,
+    "max_test_batches": null,
+    "output_dir": "results/quantization"
+  }
+}

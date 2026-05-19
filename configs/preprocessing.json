@@ -1,0 +1,47 @@
+{
+  "global": {
+    "seed": 42,
+    "data_root": "data"
+  },
+  "cifar10": {
+    "dataset_dir": "data",
+    "image_size": 224,
+    "batch_size": 128,
+    "num_workers": 4,
+    "pin_memory": true,
+    "val_size": 5000,
+    "augmentation": "light",
+    "normalization": {
+      "mean": [
+        0.4914,
+        0.4822,
+        0.4465
+      ],
+      "std": [
+        0.247,
+        0.2435,
+        0.2616
+      ]
+    }
+  },
+  "tiny_imagenet": {
+    "dataset_dir": "data/tiny-imagenet-200",
+    "image_size": 224,
+    "batch_size": 64,
+    "num_workers": 4,
+    "pin_memory": true,
+    "augmentation": "moderate",
+    "normalization": {
+      "mean": [
+        0.4802,
+        0.4481,
+        0.3975
+      ],
+      "std": [
+        0.2764,
+        0.2689,
+        0.2816
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "run_name": "cifar10_resnet18_20260511_182131",
+  "dataset": "cifar10",
+  "model": "resnet18",
+  "device": "cpu",
+  "epochs_requested": 1,
+  "best_epoch": 1,
+  "best_val_acc": 0.240625,
+  "evaluation_split_used": "test",
+  "test_loss": 2.1310109853744508,
+  "test_acc": 0.253125,
+  "train_subset_fraction": 1.0,
+  "total_train_time_sec": 42.370017799999914,
+  "inference_ms_per_image": 6.847020156240546,
+  "inference_ms_per_batch": 438.20928999939497,
+  "checkpoint_size_mb": 42.70362377166748,
+  "checkpoint_path": "results\\checkpoints\\cifar10_resnet18_20260511_182131_best.pt",
+  "history": [
+    {
+      "epoch": 1.0,
+      "train_loss": 2.3507694602012634,
+      "train_acc": 0.14609375,
+      "val_loss": 2.1620718479156493,
+      "val_acc": 0.240625,
+      "train_time_sec": 31.78868489999877,
+      "val_time_sec": 2.4768304000008357
+    }
+  ],
+  "args": {
+    "dataset": "cifar10",
+    "model": "resnet18",
+    "config": "configs/preprocessing.json",
+    "epochs": 1,
+    "lr": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "step_size": 5,
+    "gamma": 0.1,
+    "batch_size": 64,
+    "image_size": 32,
+    "num_workers": 0,
+    "train_subset_fraction": 1.0,
+    "seed": 42,
+    "patience": 2,
+    "output_dir": "results",
+    "max_train_batches": 20,
+    "max_val_batches": 5,
+    "max_test_batches": 5
+  }
+}

@@ -1,0 +1,5 @@
+scenario,pruning,distill,quant,accuracy,size_mb,time_min
+Full_Pipeline,True,True,True,0.1981,2.53,41.05
+No_Pruning,False,True,True,0.2081,2.53,5.4
+No_Distill,True,False,True,0.2044,10.78,53.36
+No_Quant,True,True,False,0.1988,8.77,34.24

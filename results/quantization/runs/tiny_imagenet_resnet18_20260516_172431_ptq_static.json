@@ -1,0 +1,39 @@
+{
+  "run_name": "tiny_imagenet_resnet18_20260516_172431_ptq_static",
+  "method": "quantization",
+  "dataset": "tiny_imagenet",
+  "model": "resnet18",
+  "device": "cpu",
+  "baseline_run_name": "tiny_imagenet_resnet18_20260511_195445",
+  "baseline_checkpoint_path": "results\\checkpoints\\tiny_imagenet_resnet18_20260511_195445_best.pt",
+  "quantization_backend": "fbgemm",
+  "quantization_mode": "static",
+  "calibration_batches": 32,
+  "calibration_time_sec": 13.45264060000045,
+  "calibration_stats": {
+    "batches": 32.0,
+    "images": 2048.0
+  },
+  "evaluation_split_used": "val",
+  "eval_loss": 3.4110993049621583,
+  "eval_acc": 0.2439,
+  "inference_ms_per_image": 1.2896606249967135,
+  "inference_ms_per_batch": 82.53827999978967,
+  "checkpoint_size_mb": 10.890344619750977,
+  "checkpoint_path": "results\\quantization\\checkpoints\\tiny_imagenet_resnet18_20260516_172431_ptq_static.pt",
+  "args": {
+    "dataset": "tiny_imagenet",
+    "reference_json": "results/baseline_reference.json",
+    "model": null,
+    "config": "configs/preprocessing.json",
+    "batch_size": null,
+    "image_size": null,
+    "num_workers": 2,
+    "seed": 42,
+    "backend": "auto",
+    "mode": "static",
+    "calibration_batches": 32,
+    "max_test_batches": null,
+    "output_dir": "results/quantization"
+  }
+}

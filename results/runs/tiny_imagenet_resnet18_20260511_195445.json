@@ -1,0 +1,149 @@
+{
+  "run_name": "tiny_imagenet_resnet18_20260511_195445",
+  "dataset": "tiny_imagenet",
+  "model": "resnet18",
+  "device": "cuda",
+  "epochs_requested": 12,
+  "best_epoch": 12,
+  "best_val_acc": 0.2426,
+  "evaluation_split_used": "val",
+  "test_loss": 3.4095009223937986,
+  "test_acc": 0.2426,
+  "train_subset_fraction": 0.3,
+  "total_train_time_sec": 897.6996561999986,
+  "inference_ms_per_image": 0.21621546874257547,
+  "inference_ms_per_batch": 13.83778999952483,
+  "checkpoint_size_mb": 43.106679916381836,
+  "checkpoint_path": "results\\checkpoints\\tiny_imagenet_resnet18_20260511_195445_best.pt",
+  "history": [
+    {
+      "epoch": 1.0,
+      "train_loss": 5.051422239176432,
+      "train_acc": 0.0281,
+      "val_loss": 4.756876459503173,
+      "val_acc": 0.042,
+      "train_time_sec": 76.8563877000015,
+      "val_time_sec": 17.79811139999947
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 4.606808870188395,
+      "train_acc": 0.06313333333333333,
+      "val_loss": 4.440950282287598,
+      "val_acc": 0.0773,
+      "train_time_sec": 57.79820479999762,
+      "val_time_sec": 10.11113320000004
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 4.323871635945638,
+      "train_acc": 0.0918,
+      "val_loss": 4.198166389846802,
+      "val_acc": 0.106,
+      "train_time_sec": 58.38458000000173,
+      "val_time_sec": 9.7616227000035
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 4.1140841904958085,
+      "train_acc": 0.12083333333333333,
+      "val_loss": 4.033446709823608,
+      "val_acc": 0.1284,
+      "train_time_sec": 58.58462430000145,
+      "val_time_sec": 9.080662500000471
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 3.944260433578491,
+      "train_acc": 0.1435,
+      "val_loss": 3.8733304443359375,
+      "val_acc": 0.1543,
+      "train_time_sec": 58.06027440000253,
+      "val_time_sec": 9.022369500002242
+    },
+    {
+      "epoch": 6.0,
+      "train_loss": 3.7932519563039144,
+      "train_acc": 0.1645,
+      "val_loss": 3.7863883911132814,
+      "val_acc": 0.1747,
+      "train_time_sec": 57.7586381000001,
+      "val_time_sec": 9.476575500000763
+    },
+    {
+      "epoch": 7.0,
+      "train_loss": 3.389269311396281,
+      "train_acc": 0.23353333333333334,
+      "val_loss": 3.5173705097198487,
+      "val_acc": 0.2178,
+      "train_time_sec": 60.20138689999658,
+      "val_time_sec": 10.911696900002426
+    },
+    {
+      "epoch": 8.0,
+      "train_loss": 3.257500054550171,
+      "train_acc": 0.2527,
+      "val_loss": 3.509882255935669,
+      "val_acc": 0.2256,
+      "train_time_sec": 65.51843930000177,
+      "val_time_sec": 11.28885369999989
+    },
+    {
+      "epoch": 9.0,
+      "train_loss": 3.1810350271860757,
+      "train_acc": 0.2666,
+      "val_loss": 3.436358437728882,
+      "val_acc": 0.2373,
+      "train_time_sec": 65.87834170000133,
+      "val_time_sec": 11.812766600000032
+    },
+    {
+      "epoch": 10.0,
+      "train_loss": 3.0957451552073163,
+      "train_acc": 0.2783,
+      "val_loss": 3.4422655487060547,
+      "val_acc": 0.2373,
+      "train_time_sec": 63.55384330000015,
+      "val_time_sec": 9.279370599997492
+    },
+    {
+      "epoch": 11.0,
+      "train_loss": 3.0157980279286702,
+      "train_acc": 0.29596666666666666,
+      "val_loss": 3.4119073513031006,
+      "val_acc": 0.2411,
+      "train_time_sec": 56.138888500001485,
+      "val_time_sec": 12.130424299997685
+    },
+    {
+      "epoch": 12.0,
+      "train_loss": 2.9398935827891033,
+      "train_acc": 0.3082,
+      "val_loss": 3.4095009223937986,
+      "val_acc": 0.2426,
+      "train_time_sec": 67.5339344999993,
+      "val_time_sec": 12.903194200000144
+    }
+  ],
+  "args": {
+    "dataset": "tiny_imagenet",
+    "model": "resnet18",
+    "config": "configs/preprocessing.json",
+    "epochs": 12,
+    "lr": 0.02,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "step_size": 6,
+    "gamma": 0.3,
+    "batch_size": 64,
+    "image_size": 64,
+    "num_workers": 2,
+    "train_subset_fraction": 0.3,
+    "seed": 42,
+    "patience": 4,
+    "output_dir": "results",
+    "max_train_batches": null,
+    "max_val_batches": null,
+    "max_test_batches": null
+  }
+}

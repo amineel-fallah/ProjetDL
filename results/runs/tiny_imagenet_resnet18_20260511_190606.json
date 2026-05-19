@@ -1,0 +1,95 @@
+{
+  "run_name": "tiny_imagenet_resnet18_20260511_190606",
+  "dataset": "tiny_imagenet",
+  "model": "resnet18",
+  "device": "cuda",
+  "epochs_requested": 6,
+  "best_epoch": 6,
+  "best_val_acc": 0.1692,
+  "evaluation_split_used": "val",
+  "test_loss": 3.846963349533081,
+  "test_acc": 0.1692,
+  "train_subset_fraction": 0.2,
+  "total_train_time_sec": 374.54951900000015,
+  "inference_ms_per_image": 0.2818639062411421,
+  "inference_ms_per_batch": 18.039289999433095,
+  "checkpoint_size_mb": 43.106679916381836,
+  "checkpoint_path": "results\\checkpoints\\tiny_imagenet_resnet18_20260511_190606_best.pt",
+  "history": [
+    {
+      "epoch": 1.0,
+      "train_loss": 5.162679909515381,
+      "train_acc": 0.02065,
+      "val_loss": 4.920326232147217,
+      "val_acc": 0.0412,
+      "train_time_sec": 58.74237619999985,
+      "val_time_sec": 72.35784299999796
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 4.772107373046875,
+      "train_acc": 0.04775,
+      "val_loss": 4.641639239501953,
+      "val_acc": 0.0628,
+      "train_time_sec": 41.377774799999315,
+      "val_time_sec": 10.616965500001243
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 4.500834015655518,
+      "train_acc": 0.07585,
+      "val_loss": 4.4577244972229,
+      "val_acc": 0.0826,
+      "train_time_sec": 34.29316950000066,
+      "val_time_sec": 8.11949580000146
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 4.293872993469238,
+      "train_acc": 0.10115,
+      "val_loss": 4.392694207000733,
+      "val_acc": 0.0936,
+      "train_time_sec": 34.95362810000006,
+      "val_time_sec": 8.586079400000017
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 4.1206496116638185,
+      "train_acc": 0.12465,
+      "val_loss": 4.158269079208374,
+      "val_acc": 0.1245,
+      "train_time_sec": 35.08898109999791,
+      "val_time_sec": 8.467615500001557
+    },
+    {
+      "epoch": 6.0,
+      "train_loss": 3.702623045349121,
+      "train_acc": 0.1884,
+      "val_loss": 3.846963349533081,
+      "val_acc": 0.1692,
+      "train_time_sec": 34.03055999999924,
+      "val_time_sec": 9.512654799997108
+    }
+  ],
+  "args": {
+    "dataset": "tiny_imagenet",
+    "model": "resnet18",
+    "config": "configs/preprocessing.json",
+    "epochs": 6,
+    "lr": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "step_size": 5,
+    "gamma": 0.1,
+    "batch_size": 64,
+    "image_size": 64,
+    "num_workers": 2,
+    "train_subset_fraction": 0.2,
+    "seed": 42,
+    "patience": 2,
+    "output_dir": "results",
+    "max_train_batches": null,
+    "max_val_batches": null,
+    "max_test_batches": null
+  }
+}

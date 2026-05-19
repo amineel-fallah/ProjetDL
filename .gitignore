@@ -1,0 +1,20 @@
+# Datasets
+data/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Temporary files, smoke tests, and large models
+results_smoke/
+results/**/*.pt
+!results/advanced/checkpoints/*quantized*.pt
+results/ablation/temp_*.pt
+
+# Archives
+*.tar.gz
+*.zip
+
+# VSCode/IDE
+.vscode/
+.idea/

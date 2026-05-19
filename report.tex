@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{enumitem}
+
+% Configuration de la géométrie
+\geometry{left=2cm,right=2cm,top=2.5cm,bottom=2.5cm}
+
+% Couleurs personnalisées
+\definecolor{mainblue}{RGB}{0, 51, 102}
+\definecolor{accentgreen}{RGB}{0, 102, 51}
+\definecolor{softgray}{RGB}{245, 245, 245}
+
+% Styles des titres
+\titleformat{\section}{\color{mainblue}\normalfont\Large\bfseries}{\thesection}{1em}{}[\titlerule]
+\titleformat{\subsection}{\color{accentgreen}\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\color{gray} AMINE EL-FALLAH}
+\lhead{\color{gray} Pipeline de Compression DL}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge \bfseries \color{mainblue} Rapport Technique : Optimisation et Compression de Réseaux de Neurones Profonds}\\[0.5cm]
+    {\Large \itshape Pipeline Séquentiel : Pruning, Distillation et Quantification}\\[2cm]
+    
+    \begin{tcolorbox}[colframe=mainblue, colback=softgray, arc=10pt, boxrule=1.5pt]
+        \centering
+        \vspace{0.3cm}
+        \textbf{Auteur : AMINE EL-FALLAH}\\
+        \textbf{Objectif :} Compression d'un modèle ResNet-18 (42 MB $\rightarrow$ < 5 MB)\\
+        \textbf{Dataset :} CIFAR-10 \& TinyImageNet\\
+        \vspace{0.3cm}
+    \end{tcolorbox}
+    
+    \vfill
+    {\large \today}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introduction et Objectifs Stratégiques}
+L'enjeu de ce projet est la réduction drastique de l'empreinte mémoire d'un classifieur d'images pour un déploiement sur des dispositifs aux ressources limitées (IoT, Mobile). 
+
+La cible technique est définie par :
+\begin{itemize}[label=\color{mainblue}$\bullet$]
+    \item \textbf{Modèle de base :} ResNet-18 ($\sim$11.2M paramètres, 42.7 MB).
+    \item \textbf{Contrainte stricte :} Taille finale du fichier de poids inférieure à 5 MB.
+    \item \textbf{Métrique secondaire :} Préservation de l'accuracy Top-1.
+\end{itemize}
+
+\section{Phase 1 : Ingénierie des Données et Architecture Baseline}
+
+\subsection{Prétraitement et Justifications Techniques}
+Le succès d'un pipeline de compression dépend de la qualité du signal initial. Nous avons mis en place une chaîne de prétraitement rigoureuse pour CIFAR-10 :
+
+\begin{enumerate}
+    \item \textbf{Normalisation par Canal :} 
+    Les pixels sont transformés via : $x' = \frac{x - \mu}{\sigma}$ avec $\mu_{c10} = [0.491, 0.482, 0.446]$. 
+    \textit{Justification :} Cette étape centre les données autour de zéro, accélérant la convergence de l'optimiseur SGD en évitant les gradients saturés.
+    
+    \item \textbf{Augmentation de Données "Moderate" :} 
+    Utilisation de \texttt{RandomHorizontalFlip}, \texttt{RandomRotation(15)} et \texttt{ColorJitter(0.2)}.
+    \textit{Justification :} Étant donné que nous compressons le modèle (réduction de capacité), le risque d'overfitting est paradoxalement présent lors de la distillation. L'augmentation synthétique renforce la robustesse du modèle "élève".
+    
+    \item \textbf{Gestion de la Résolution :} 
+    Nous avons conservé la résolution native de \textbf{32x32}.
+    \textit{Justification :} Bien que ResNet-18 soit conçu pour 224x224, l'upscaling artificiel augmenterait inutilement le coût de calcul (FLOPS) de 49x sans gain d'information intrinsèque.
+\end{enumerate}
+
+\subsection{Performances de la Baseline}
+La baseline ResNet-18 a été entraînée pendant 10 époques avec un learning rate de 0.01 et un scheduler \texttt{StepLR}.
+\begin{center}
+\begin{tabularx}{0.8\textwidth}{X c c}
+\toprule
+\textbf{Dataset} & \textbf{Accuracy Test} & \textbf{Taille Initial} \\ \midrule
+CIFAR-10 & 82.52\% & 42.7 MB \\
+TinyImageNet & 24.26\% & 43.1 MB \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Phase 2 : Le Pipeline de Compression Séquentiel}
+Plutôt que d'appliquer une seule technique, nous avons implémenté un pipeline séquentiel où chaque étape prépare la suivante.
+
+\subsection{Étape A : Pruning Structurel du Professeur}
+Avant de transférer la connaissance, nous avons appliqué un \textbf{Global L1 Unstructured Pruning} de 30\% sur le ResNet-18.
+\textit{Justification :} En supprimant les poids de faible magnitude, on simplifie la topologie du professeur. Cela agit comme un régulariseur, forçant le professeur à ne transmettre que les caractéristiques les plus saillantes à l'élève.
+
+\subsection{Étape B : Distillation de Connaissance (Model Transformation)}
+C'est le pivot de la compression. Nous avons remplacé l'architecture ResNet-18 par un \textbf{MobileNetV2}.
+\begin{itemize}
+    \item \textbf{Architecture :} MobileNetV2 utilise des convolutions séparables en profondeur (\textit{depthwise separable convolutions}), nativement plus efficaces.
+    \item \textbf{Paramètres de KD :} Température $T=4.0$ et $\alpha=0.5$.
+    \item \textit{Justification :} La distillation permet à l'élève MobileNet (plus petit) d'apprendre non seulement les labels, mais aussi la distribution des probabilités du professeur (les "soft targets"), capturant ainsi des relations entre classes que l'élève ne verrait pas seul.
+\end{itemize}
+
+\subsection{Étape C : Quantification Statique INT8}
+Dernière étape du pipeline, la conversion des poids de 32 bits (float) vers 8 bits (integer).
+\textit{Justification :} C'est la seule méthode permettant de réduire la taille par un facteur 4 \textbf{sans changer l'architecture}. Nous avons utilisé une quantification statique (\textit{Post-Training Quantization}) avec calibration sur 32 batches.
+
+\section{Phase 3 : Analyse des Résultats et Validation}
+
+\subsection{Étude d'Ablation}
+Pour valider notre pipeline, nous avons isolé chaque composant :
+\begin{center}
+\begin{tabular}{l c c l}
+\toprule
+\textbf{Configuration} & \textbf{Taille (MB)} & \textbf{Acc. (\%)} & \textbf{Observation} \\ \midrule
+Baseline & 42.70 & 82.5\% & Référence. \\
+Distill + Quant & 2.55 & 64.5\% & \textbf{Optimal (Cible atteinte)}. \\
+Quant Seul & 10.78 & 82.3\% & Très précis, mais trop lourd (> 5MB). \\
+Distill Seul & 8.79 & 64.8\% & Hors cible. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Synthèse Finale}
+Le pipeline final affiche un ratio de compression de \textbf{16.7x}. 
+\textit{Analyse Précise :} La perte d'accuracy de $\sim$18\% est principalement due au changement radical d'architecture (MobileNetV2 vs ResNet-18) pour satisfaire la contrainte de 5 MB. Cependant, la quantification est virtuellement "gratuite" (perte < 0.5\% d'accuracy pour un gain de taille de 75\%).
+
+\section{Conclusion}
+Le pipeline implémenté (\textbf{Pruning $\rightarrow$ Distillation $\rightarrow$ Quantization}) a permis de franchir la barre symbolique des 5 MB. La leçon majeure est que l'architecture (Distillation) fixe l'ordre de grandeur de la taille, tandis que la Quantification assure le polissage final de l'empreinte mémoire sans dégradation notable.
+
+\end{document}

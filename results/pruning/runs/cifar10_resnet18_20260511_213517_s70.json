@@ -1,0 +1,73 @@
+{
+  "run_name": "cifar10_resnet18_20260511_213517_s70",
+  "method": "pruning",
+  "dataset": "cifar10",
+  "model": "resnet18",
+  "device": "cuda",
+  "baseline_run_name": "cifar10_resnet18_20260511_183402",
+  "baseline_checkpoint_path": "results\\checkpoints\\cifar10_resnet18_20260511_183402_best.pt",
+  "target_sparsity": 0.7,
+  "sparsity_after_pruning": 0.6999999641716779,
+  "achieved_sparsity": 0.6999999641716779,
+  "fine_tune_epochs": 3,
+  "best_epoch": 2,
+  "best_val_acc": 0.818,
+  "evaluation_split_used": "test",
+  "eval_loss": 0.5412576836824418,
+  "eval_acc": 0.8128,
+  "inference_ms_per_image": 0.5584907812448137,
+  "inference_ms_per_batch": 71.48681999933615,
+  "checkpoint_size_mb": 42.70549964904785,
+  "total_experiment_time_sec": 337.84186620000037,
+  "history": [
+    {
+      "epoch": 1.0,
+      "train_loss": 0.6103106956905788,
+      "train_acc": 0.7943555555555556,
+      "val_loss": 0.5389345306873321,
+      "val_acc": 0.8124,
+      "train_time_sec": 107.0263073999995,
+      "val_time_sec": 3.0043757000021287
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 0.5748791285620796,
+      "train_acc": 0.8025111111111111,
+      "val_loss": 0.5238817141532898,
+      "val_acc": 0.818,
+      "train_time_sec": 107.32132120000097,
+      "val_time_sec": 2.945600999999442
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 0.5579619529194302,
+      "train_acc": 0.8072444444444444,
+      "val_loss": 0.5220648068904876,
+      "val_acc": 0.8164,
+      "train_time_sec": 107.28007050000087,
+      "val_time_sec": 2.9628685000025143
+    }
+  ],
+  "checkpoint_path": "results\\pruning\\checkpoints\\cifar10_resnet18_20260511_213517_s70_best.pt",
+  "args": {
+    "dataset": "cifar10",
+    "reference_json": "results/baseline_reference.json",
+    "model": null,
+    "config": "configs/preprocessing.json",
+    "sparsities": "0.3,0.5,0.7",
+    "fine_tune_epochs": 3,
+    "lr": 0.001,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "step_size": 2,
+    "gamma": 0.1,
+    "batch_size": null,
+    "image_size": null,
+    "num_workers": 2,
+    "seed": 42,
+    "output_dir": "results\\pruning",
+    "max_train_batches": null,
+    "max_val_batches": null,
+    "max_test_batches": null
+  }
+}

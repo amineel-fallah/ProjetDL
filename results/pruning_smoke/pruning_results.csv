@@ -1,0 +1,2 @@
+run_name,method,dataset,model,device,baseline_run_name,target_sparsity,achieved_sparsity,best_epoch,best_val_acc,evaluation_split_used,eval_acc,inference_ms_per_image,checkpoint_size_mb,total_experiment_time_sec,checkpoint_path,json_path
+cifar10_resnet18_20260511_213320_s30,pruning,cifar10,resnet18,cuda,cifar10_resnet18_20260511_183402,0.3,0.3,1,0.789062,test,0.835938,0.522046,42.7055,26.727,results\pruning_smoke\checkpoints\cifar10_resnet18_20260511_213320_s30_best.pt,results\pruning_smoke\runs\cifar10_resnet18_20260511_213320_s30.json
